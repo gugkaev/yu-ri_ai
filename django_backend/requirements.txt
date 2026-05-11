@@ -1,0 +1,55 @@
+# Django Core (Python 3.9 compatible)
+Django>=4.2,<5.0
+djangorestframework>=3.14,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+
+# Filtering and search
+django-filter>=23.0
+
+# API Documentation (Swagger/OpenAPI)
+drf-spectacular>=0.27.0
+
+# Database
+psycopg2-binary==2.9.9
+dj-database-url==2.1.0
+
+# Environment
+python-dotenv==1.0.0
+
+# CORS
+django-cors-headers==4.3.1
+
+# ASGI Server
+gunicorn==21.2.0
+uvicorn[standard]==0.27.1
+
+# Document Processing (через Unstructured API в Docker контейнере)
+# unstructured библиотека больше не нужна - используем их официальный API
+
+# HTTP Client
+httpx==0.25.2  # Для AI service
+requests>=2.31.0  # Для Unstructured API (лучше работает с multipart/form-data)
+
+# File validation (MIME type checking by magic bytes)
+python-magic==0.4.27
+python-magic-bin==0.4.14; sys_platform == 'win32'  # Windows binaries
+
+# Email via Resend (HTTP API, не SMTP)
+django-anymail[resend]>=10.0
+
+# Optional for development / testing
+pytest>=8.0.0
+pytest-django>=4.7.0
+pytest-mock>=3.12.0
+factory-boy>=3.3.0
+# black==24.1.1
+# ruff==0.2.0
+ 
+# Celery + broker client (Redis)
+celery>=5.3.0
+redis>=4.5.0
+channels>=4.0.0
+channels-redis>=4.0.0
+# Object storage for media files
+django-storages[boto3]>=1.13.1
+boto3>=1.28.0

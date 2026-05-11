@@ -1,0 +1,32 @@
+# Ignore virtualenvs, caches and node build output
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+.venv/
+venv/
+node_modules/
+*.sqlite3
+*.log
+
+# Git and VSCode
+.git
+.gitignore
+.vscode/
+
+# Frontend build artifacts (not needed in backend image)
+../juristfrontend/.next
+../juristfrontend/node_modules
+
+# Docker files and local env
+docker-compose*.yml
+*.env
+
+# IDE files
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

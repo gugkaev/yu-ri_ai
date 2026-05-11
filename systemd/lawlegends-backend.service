@@ -1,0 +1,55 @@
+[Unit]
+Description=Law Legends Backend (FastAPI)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/lawlegends
+Environment=PATH=/usr/bin:/bin
+Environment=PYTHONPATH=/opt/lawlegends
+
+# Database configuration  
+Environment=DATABASE_URL=postgresql://lawlegends:your_password@localhost:5433/lawlegends
+
+# CORS configuration (БЕЗ портов, через Nginx на 80)
+Environment=ALLOWED_ORIGINS=http://45.8.250.236,https://45.8.250.236,http://localhost:3000,http://127.0.0.1:3000
+
+# Frontend URL for email verification links (БЕЗ порта, через Nginx на 80)
+Environment=FRONTEND_URL=http://45.8.250.236
+
+# Security settings (ОБЯЗАТЕЛЬНО изменить в проде!)
+Environment=SECRET_KEY=your-super-secret-key-change-in-production-NOW
+Environment=ALGORITHM=HS256
+Environment=ACCESS_TOKEN_EXPIRE_MINUTES=30
+Environment=REFRESH_TOKEN_EXPIRE_DAYS=7
+
+# Email settings (если используется)
+# Environment=MAIL_USERNAME=your-email@example.com
+# Environment=MAIL_PASSWORD=your-app-password
+# Environment=MAIL_FROM=your-email@example.com
+# Environment=MAIL_PORT=587
+# Environment=MAIL_SERVER=smtp.gmail.com
+# Environment=MAIL_FROM_NAME=LawLegends
+
+ExecStart=/usr/bin/python -m gunicorn -k uvicorn.workers.UvicornWorker -w 4 -b 127.0.0.1:8000 app.main:app
+Restart=always
+RestartSec=3
+
+# Логирование
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lawlegends-backend
+
+# Ограничения безопасности
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/lawlegends
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
